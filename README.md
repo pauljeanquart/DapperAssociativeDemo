@@ -66,3 +66,31 @@ tests/DapperAssociativeDemo.Tests xUnit tests against a temporary SQLite file
   deletes its TeamColors rows, then inserts the ticked ones by passing a list to `Execute`
   (Dapper runs the insert once per item).
 - **Deleting:** the `ON DELETE CASCADE` foreign keys clear the TeamColors rows.
+
+## How `InsertLinks` inserts several TeamColors rows
+
+`TeamRepository.InsertLinks` (and the same helper in `ColorRepository`) passes a **list** of
+`TeamColor` objects as the parameter to Dapper's `Execute`:
+
+```csharp
+var links = colorIds.Distinct()
+    .Select(colorId => new TeamColor { TeamId = teamId, ColorId = colorId })
+    .ToList();
+
+db.Execute("INSERT INTO TeamColors (TeamId, ColorId) VALUES (@TeamId, @ColorId)", links, tx);
+```
+
+The SQL is a normal single-row insert. When Dapper sees that the parameter is an `IEnumerable`
+(other than a string), it treats it as "run this statement once per item":
+
+1. It builds one command for the SQL and the transaction.
+2. For each item in the list, it binds that item's `TeamId` and `ColorId` properties to
+   `@TeamId` and `@ColorId` and executes the command.
+3. It adds up the rows affected and returns the total.
+
+So a team with 4 colors means 4 single-row `INSERT`s, not one multi-row statement.
+They run inside the save's transaction, so they all commit or all roll back together
+(the `Linking_to_a_missing_color_fails_and_rolls_back_the_team` test checks this).
+With SQLite there is no network round trip per row, so this is quick for lists this size.
+If you ever need a single statement, build a multi-row `VALUES (...), (...)` list yourself,
+or use a bulk tool for very large loads.
