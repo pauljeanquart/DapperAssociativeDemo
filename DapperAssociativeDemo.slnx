@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DapperAssociativeDemo.Data/DapperAssociativeDemo.Data.csproj" />
+    <Project Path="src/DapperAssociativeDemo.Web/DapperAssociativeDemo.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DapperAssociativeDemo.Tests/DapperAssociativeDemo.Tests.csproj" />
+  </Folder>
+</Solution>

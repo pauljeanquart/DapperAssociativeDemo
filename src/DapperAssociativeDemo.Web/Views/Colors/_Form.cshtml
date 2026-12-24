@@ -1,0 +1,49 @@
+@model ColorFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" autofocus />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="HexCode" class="form-label"></label>
+    <div class="d-flex gap-2" style="max-width: 16rem">
+        <input type="color" class="form-control form-control-color" id="hex-picker" value="@Model.HexCode" aria-label="Pick a color" />
+        <input asp-for="HexCode" class="form-control" />
+    </div>
+    <span asp-validation-for="HexCode" class="text-danger"></span>
+</div>
+
+<fieldset class="mb-3">
+    <legend class="form-label fs-6">Teams that use this color</legend>
+    @if (Model.AllTeams.Count == 0)
+    {
+        <p class="text-muted">No teams yet. <a asp-controller="Teams" asp-action="Create">Add one</a>.</p>
+    }
+    <div class="check-grid">
+        @foreach (var team in Model.AllTeams)
+        {
+            var id = $"team-{team.Id}";
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="SelectedTeamIds" value="@team.Id" id="@id"
+                       checked="@Model.SelectedTeamIds.Contains(team.Id)" />
+                <label class="form-check-label" for="@id">@team.Name</label>
+            </div>
+        }
+    </div>
+</fieldset>
+
+<script>
+    // Keep the color picker and the hex text box in step.
+    (function () {
+        const picker = document.getElementById("hex-picker");
+        const text = document.getElementById("HexCode");
+        picker.addEventListener("input", () => text.value = picker.value.toUpperCase());
+        text.addEventListener("input", () => {
+            if (/^#[0-9A-Fa-f]{6}$/.test(text.value)) picker.value = text.value;
+        });
+    })();
+</script>

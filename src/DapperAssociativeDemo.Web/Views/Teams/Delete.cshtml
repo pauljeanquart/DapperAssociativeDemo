@@ -1,0 +1,15 @@
+@model Team
+@{
+    ViewData["Title"] = $"Delete {Model.Name}";
+}
+
+<h1>Delete @Model.Name?</h1>
+<p>
+    This removes the team and its @Model.Colors.Count TeamColors
+    @(Model.Colors.Count == 1 ? "row" : "rows"). The colors themselves stay.
+</p>
+
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <button type="submit" class="btn btn-danger">Delete team</button>
+    <a class="btn btn-link" asp-action="Details" asp-route-id="@Model.Id">Cancel</a>
+</form>

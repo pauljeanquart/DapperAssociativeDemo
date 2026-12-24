@@ -1,0 +1,28 @@
+@model Team
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<h1>@Model.Name</h1>
+
+<dl class="row">
+    <dt class="col-sm-2">City</dt>
+    <dd class="col-sm-10">@(Model.City ?? "—")</dd>
+    <dt class="col-sm-2">Founded</dt>
+    <dd class="col-sm-10">@(Model.FoundedYear?.ToString() ?? "—")</dd>
+    <dt class="col-sm-2">Colors</dt>
+    <dd class="col-sm-10">
+        @if (Model.Colors.Count == 0)
+        {
+            <span class="text-muted">None</span>
+        }
+        @foreach (var color in Model.Colors)
+        {
+            <partial name="_ColorChip" model="color" />
+        }
+    </dd>
+</dl>
+
+<a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">Edit</a>
+<a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+<a class="btn btn-link" asp-action="Index">Back to teams</a>

@@ -1,0 +1,39 @@
+@model TeamFormViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+<input type="hidden" asp-for="Id" />
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" autofocus />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="City" class="form-label"></label>
+    <input asp-for="City" class="form-control" />
+    <span asp-validation-for="City" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="FoundedYear" class="form-label"></label>
+    <input asp-for="FoundedYear" class="form-control" style="max-width: 10rem" />
+    <span asp-validation-for="FoundedYear" class="text-danger"></span>
+</div>
+
+<fieldset class="mb-3">
+    <legend class="form-label fs-6">Colors</legend>
+    @if (Model.AllColors.Count == 0)
+    {
+        <p class="text-muted">No colors yet. <a asp-controller="Colors" asp-action="Create">Add one</a>.</p>
+    }
+    <div class="check-grid">
+        @foreach (var color in Model.AllColors)
+        {
+            var id = $"color-{color.Id}";
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="SelectedColorIds" value="@color.Id" id="@id"
+                       checked="@Model.SelectedColorIds.Contains(color.Id)" />
+                <label class="form-check-label" for="@id"><partial name="_Swatch" model="color" />@color.Name</label>
+            </div>
+        }
+    </div>
+</fieldset>

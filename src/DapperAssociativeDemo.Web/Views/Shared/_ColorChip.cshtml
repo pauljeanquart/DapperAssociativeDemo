@@ -1,0 +1,2 @@
+@model Color
+<a class="chip" asp-controller="Colors" asp-action="Details" asp-route-id="@Model.Id"><partial name="_Swatch" model="Model" />@Model.Name</a>

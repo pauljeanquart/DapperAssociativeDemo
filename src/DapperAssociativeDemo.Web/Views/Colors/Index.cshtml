@@ -1,0 +1,47 @@
+@model IReadOnlyList<Color>
+@{
+    ViewData["Title"] = "Colors";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="mb-0">Colors</h1>
+    <a class="btn btn-primary" asp-action="Create">New color</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <p>No colors yet.</p>
+}
+else
+{
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Hex code</th>
+                <th>Teams</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var color in Model)
+            {
+                <tr>
+                    <td><partial name="_Swatch" model="color" /><a asp-action="Details" asp-route-id="@color.Id">@color.Name</a></td>
+                    <td><code>@color.HexCode</code></td>
+                    <td>
+                        @if (color.Teams.Count == 0)
+                        {
+                            <span class="text-muted">None</span>
+                        }
+                        @string.Join(", ", color.Teams.Select(t => t.Name))
+                    </td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@color.Id">Edit</a>
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@color.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

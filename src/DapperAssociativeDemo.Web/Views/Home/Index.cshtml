@@ -1,0 +1,41 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<h1>Team Colors</h1>
+<p class="lead">
+    A small demo of a many-to-many link with Dapper and SQLite: a team can have many colors,
+    and a color can belong to many teams. Each pair is one row in the <code>TeamColors</code> table.
+</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-4">
+        <a class="card text-decoration-none h-100" asp-controller="Teams" asp-action="Index">
+            <div class="card-body">
+                <div class="display-6">@Model.TeamCount</div>
+                <div class="text-muted">Teams</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-4">
+        <a class="card text-decoration-none h-100" asp-controller="Colors" asp-action="Index">
+            <div class="card-body">
+                <div class="display-6">@Model.ColorCount</div>
+                <div class="text-muted">Colors</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-sm-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="display-6">@Model.LinkCount</div>
+                <div class="text-muted">TeamColors rows</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<pre class="schema"><code>Teams (Id, Name, City, FoundedYear)
+Colors (Id, Name, HexCode)
+TeamColors (TeamId → Teams.Id, ColorId → Colors.Id)   primary key (TeamId, ColorId)</code></pre>

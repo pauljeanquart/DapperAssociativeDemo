@@ -1,0 +1,16 @@
+@model ColorFormViewModel
+@{
+    ViewData["Title"] = "New color";
+}
+
+<h1>New color</h1>
+
+<form asp-action="Create" method="post" class="form-narrow">
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Add color</button>
+    <a class="btn btn-link" asp-action="Index">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
